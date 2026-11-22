@@ -23,7 +23,7 @@
                     ['name' => 'Institute of Public Health, Bengaluru', 'logo' => 'IPH-logo-100px.png'],
                     ['name' => 'Liverpool School of Tropical Medicine (LSTM)', 'logo' => 'LSTM Logo.png'],
                     ['name' => 'Lvcthealth', 'logo' => 'LVCT_Health_Logo.webp'],
-                    ['name' => 'World Health Organization (WPRO)', 'logo' => 'WHO WPRO_Logo.jpeg'],
+                    // ['name' => 'World Health Organization (WPRO)', 'logo' => 'WHO WPRO_Logo.jpeg'],
                     ['name' => 'Health Systems Global (HSG)', 'logo' => 'HSG Logo.png'],
                 ];
 
