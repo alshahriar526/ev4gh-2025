@@ -98,11 +98,26 @@
                             <p class="evny-count"><span id="evnyCount">0</span>/220</p>
                         </div>
 
+                        <div class="evny-form-end">
+                            <button type="button" class="evny-btn evny-btn--link" id="evnyReset">Reset</button>
+                        </div>
+                    </form>
+
+                    <!-- live preview -->
+                    <div class="evny-preview">
+                        <div class="evny-stage">
+                            <canvas id="evnyCanvas" aria-label="Preview of your New Year card"></canvas>
+                            <div class="evny-drag" id="evnyDrag" title="Drag to reposition your photo"></div>
+                        </div>
+                        <p class="evny-hint" id="evnyHint">Preview. The card updates as you type.</p>
+                    </div>
+
+                    <!-- download + share: under the card on desktop, after the form on phones -->
+                    <div class="evny-panel">
                         <div class="evny-buttons">
                             <button type="button" class="evny-btn evny-btn--red" id="evnyDownload" disabled>Download
                                 card (PNG)</button>
                             <button type="button" class="evny-btn evny-btn--outline" id="evnyShare" hidden disabled>Share image</button>
-                            <button type="button" class="evny-btn evny-btn--link" id="evnyReset">Start over</button>
                         </div>
                         <label class="evny-consent">
                             <input type="checkbox" id="evnyConsent">
@@ -130,15 +145,6 @@
                             <p class="evny-social-note" id="evnySocialNote" role="status" hidden></p>
                         </div>
                         <p class="evny-privacy" id="evnyPrivacy">Your photo stays on your device. Nothing is uploaded to our server.</p>
-                    </form>
-
-                    <!-- live preview -->
-                    <div class="evny-preview">
-                        <div class="evny-stage">
-                            <canvas id="evnyCanvas" aria-label="Preview of your New Year card"></canvas>
-                            <div class="evny-drag" id="evnyDrag" title="Drag to reposition your photo"></div>
-                        </div>
-                        <p class="evny-hint" id="evnyHint">Preview. The card updates as you type.</p>
                     </div>
                 </div>
             </div>
@@ -476,8 +482,33 @@
         .evny-maker {
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
-            gap: 28px;
+            grid-template-rows: auto 1fr;
+            grid-template-areas:
+                "form preview"
+                "form panel";
+            column-gap: 28px;
+            row-gap: 4px;
             align-items: start;
+        }
+
+        .evny-form {
+            grid-area: form;
+        }
+
+        .evny-panel {
+            grid-area: panel;
+        }
+
+        .evny-panel .evny-buttons {
+            margin-top: 0;
+        }
+
+        .evny-panel .evny-consent {
+            margin-top: 14px;
+        }
+
+        .evny-form-end {
+            margin-top: 6px;
         }
 
         .evny-field {
@@ -719,8 +750,7 @@
         }
 
         .evny-preview {
-            position: sticky;
-            top: 8px;
+            grid-area: preview;
         }
 
         .evny-stage {
@@ -763,13 +793,23 @@
 
             .evny-maker {
                 grid-template-columns: 1fr;
+                grid-template-rows: none;
+                grid-template-areas:
+                    "preview"
+                    "form"
+                    "panel";
+                row-gap: 18px;
             }
 
             .evny-preview {
-                position: static;
-                order: -1;
+                width: 100%;
                 max-width: 340px;
                 margin: 0 auto;
+            }
+
+            .evny-panel {
+                padding-top: 16px;
+                border-top: 1px solid var(--ny-border);
             }
         }
 
