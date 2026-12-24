@@ -108,3 +108,20 @@ Route::get('/past-venture/2010', function () {
 use App\Http\Controllers\NewsletterController;
 
 Route::post('/subscribe-newsletter', [NewsletterController::class, 'store'])->name('newsletter.subscribe');
+
+
+// New Year photo card (made on the home page; saved only when the visitor agrees)
+use App\Http\Controllers\NewYearCardController;
+
+Route::post('/new-year-card', [NewYearCardController::class, 'store'])
+    ->middleware('throttle:20,1')->name('new-year-card.store');
+Route::post('/new-year-card/{card}/track', [NewYearCardController::class, 'track'])
+    ->middleware('throttle:60,1')->name('new-year-card.track');
+Route::get('/new-year-card/{card}', [NewYearCardController::class, 'show'])->name('new-year-card.show');
+
+// Admin: list, hide and delete cards (password from NYCARD_ADMIN_USER / NYCARD_ADMIN_PASSWORD in .env)
+Route::prefix('admin/new-year-cards')->middleware('nycard.admin')->name('admin.new-year-cards.')->group(function () {
+    Route::get('/', [NewYearCardController::class, 'adminIndex'])->name('index');
+    Route::patch('/{card}/toggle', [NewYearCardController::class, 'toggle'])->name('toggle');
+    Route::delete('/{card}', [NewYearCardController::class, 'destroy'])->name('destroy');
+});

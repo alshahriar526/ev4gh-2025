@@ -9,7 +9,8 @@
 
 <link rel="icon" href="{{ asset('assets/images/favicon_io/favicon-32x32.png') }}" type="image/x-icon" />
 
-<title>EV4GH</title>
+<title>@yield('title', 'EV4GH')</title>
+@yield('meta')
 
 <!-- Aggressive Cache Busting Script -->
 <script>

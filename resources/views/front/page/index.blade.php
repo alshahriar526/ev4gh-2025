@@ -1334,4 +1334,6 @@
             popup.show();
         }); */
     </script>
+
+    @include('front.partials.new-year-card')
 @endsection

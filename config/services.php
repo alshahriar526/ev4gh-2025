@@ -31,4 +31,10 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // New Year photo card admin pages (see App\Http\Middleware\NewYearCardAdmin)
+    'nycard' => [
+        'admin_user' => env('NYCARD_ADMIN_USER'),
+        'admin_password' => env('NYCARD_ADMIN_PASSWORD'),
+    ],
+
 ];
