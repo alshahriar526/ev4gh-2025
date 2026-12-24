@@ -33,6 +33,10 @@ return [
 
     // New Year photo card admin pages (see App\Http\Middleware\NewYearCardAdmin)
     'nycard' => [
+        // campaign: the home page popup and the header "New Year Card" button show between these dates
+        'year' => (int) env('NYCARD_YEAR', 2027),
+        'starts' => env('NYCARD_STARTS', '2026-12-20 00:00:00'),
+        'ends' => env('NYCARD_ENDS', '2027-01-20 23:59:59'),
         'admin_user' => env('NYCARD_ADMIN_USER'),
         'admin_password' => env('NYCARD_ADMIN_PASSWORD'),
     ],

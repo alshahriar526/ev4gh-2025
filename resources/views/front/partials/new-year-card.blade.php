@@ -16,11 +16,9 @@
      Test any time with  /?nycard=1  (ignores the date window and the "already seen" flag).
      ===================================================================================== --}}
 @php
-    $nyYear = 2027;
-    // popup is active from 20 Dec 2026 to 20 Jan 2027 (change the dates when you want)
-    $nyActive =
-        now()->between(\Carbon\Carbon::create(2026, 12, 20, 0, 0, 0), \Carbon\Carbon::create(2027, 1, 20, 23, 59, 59)) ||
-        request()->has('nycard');
+    // year and campaign dates: config/services.php -> 'nycard' (or NYCARD_YEAR / NYCARD_STARTS / NYCARD_ENDS in .env)
+    $nyYear = (int) config('services.nycard.year', 2027);
+    $nyActive = \App\Models\NewYearCard::campaignActive() || request()->has('nycard');
 @endphp
 
 @if ($nyActive)
@@ -58,6 +56,7 @@
                 <button type="button" class="evny-close evny-close--dark" data-evny-close
                     aria-label="Close">&times;</button>
                 <h2 class="evny-maker-title" id="evnyMakerTitle">Make your New Year photo card</h2>
+                <p class="evny-req-note"><span class="evny-req" aria-hidden="true">*</span> Required: your photo and your name</p>
 
                 <div class="evny-maker">
                     <!-- form -->
@@ -68,9 +67,12 @@
                                 aria-labelledby="evnyDesignsLabel"></div>
                         </div>
 
-                        <div class="evny-field">
-                            <label for="evnyPhoto">2. Your photo <small>(JPG or PNG)</small></label>
-                            <input type="file" id="evnyPhoto" accept="image/jpeg,image/png,.jpg,.jpeg,.png">
+                        <div class="evny-field" id="evnyPhotoField">
+                            <label for="evnyPhoto">2. Your photo <span class="evny-req" aria-hidden="true">*</span>
+                                <small>(JPG or PNG)</small></label>
+                            <input type="file" id="evnyPhoto" accept="image/jpeg,image/png,.jpg,.jpeg,.png" required
+                                aria-required="true">
+                            <p class="evny-missing" id="evnyPhotoMiss" hidden>Please add your photo.</p>
                             <p class="evny-error" id="evnyError" role="alert"></p>
                         </div>
 
@@ -79,10 +81,11 @@
                             <input type="range" id="evnyZoom" min="1" max="3" step="0.01" value="1" disabled>
                         </div>
 
-                        <div class="evny-field">
-                            <label for="evnyName">3. Your name</label>
-                            <input type="text" id="evnyName" maxlength="40" autocomplete="name"
-                                placeholder="e.g. Ayesha Rahman">
+                        <div class="evny-field" id="evnyNameField">
+                            <label for="evnyName">3. Your name <span class="evny-req" aria-hidden="true">*</span></label>
+                            <input type="text" id="evnyName" maxlength="40" autocomplete="name" required
+                                aria-required="true" placeholder="e.g. Ayesha Rahman">
+                            <p class="evny-missing" id="evnyNameMiss" hidden>Please add your name.</p>
                         </div>
 
                         <div class="evny-field">
@@ -114,10 +117,12 @@
 
                     <!-- download + share: under the card on desktop, after the form on phones -->
                     <div class="evny-panel">
+                        <p class="evny-need" id="evnyNeed" role="status">Add your photo and name to download or share
+                            your card.</p>
                         <div class="evny-buttons">
-                            <button type="button" class="evny-btn evny-btn--red" id="evnyDownload" disabled>Download
+                            <button type="button" class="evny-btn evny-btn--red" id="evnyDownload">Download
                                 card (PNG)</button>
-                            <button type="button" class="evny-btn evny-btn--outline" id="evnyShare" hidden disabled>Share image</button>
+                            <button type="button" class="evny-btn evny-btn--outline" id="evnyShare" hidden>Share image</button>
                         </div>
                         <label class="evny-consent">
                             <input type="checkbox" id="evnyConsent">
@@ -129,15 +134,15 @@
                         <div class="evny-social">
                             <p class="evny-social-label">Share on</p>
                             <div class="evny-social-row">
-                                <button type="button" class="evny-soc evny-soc--fb" data-evny-net="facebook" disabled>
+                                <button type="button" class="evny-soc evny-soc--fb" data-evny-net="facebook">
                                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
                                     <span>Facebook</span>
                                 </button>
-                                <button type="button" class="evny-soc evny-soc--x" data-evny-net="x" disabled>
+                                <button type="button" class="evny-soc evny-soc--x" data-evny-net="x">
                                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
                                     <span>X</span>
                                 </button>
-                                <button type="button" class="evny-soc evny-soc--in" data-evny-net="linkedin" disabled>
+                                <button type="button" class="evny-soc evny-soc--in" data-evny-net="linkedin">
                                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 4.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                                     <span>LinkedIn</span>
                                 </button>
@@ -523,6 +528,80 @@
             color: var(--ny-dark);
         }
 
+        /* required fields */
+        .evny-req {
+            color: #dc2626;
+            font-weight: 800;
+        }
+
+        .evny-req-note {
+            margin: -10px 0 16px;
+            font-size: .8rem;
+            color: #64748b;
+        }
+
+        .evny-missing {
+            margin: 6px 0 0;
+            font-size: .82rem;
+            font-weight: 700;
+            color: #dc2626;
+        }
+
+        .evny-field.is-missing input[type="text"],
+        .evny-field.is-missing input[type="file"] {
+            background: #fef2f2;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, .12);
+        }
+
+        .evny-field.is-missing label {
+            color: #b91c1c;
+        }
+
+        .evny-field.is-missing {
+            animation: evny-shake .4s ease;
+        }
+
+        @keyframes evny-shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-6px);
+            }
+
+            75% {
+                transform: translateX(6px);
+            }
+        }
+
+        .evny-need {
+            margin: 0 0 10px;
+            padding: 8px 12px;
+            font-size: .82rem;
+            font-weight: 600;
+            color: #92400e;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 10px;
+        }
+
+        .evny-need.is-alert {
+            color: #b91c1c;
+            background: #fef2f2;
+            border-color: #fecaca;
+        }
+
+        /* not ready yet: still clickable (to point at what is missing), but looks inactive */
+        .evny-btn.is-locked,
+        .evny-soc.is-locked {
+            opacity: .45;
+            box-shadow: none;
+        }
+
         .evny-field label small {
             font-weight: 500;
             color: #64748b;
@@ -817,6 +896,7 @@
 
             .evny-fab,
             .evny-piece,
+            .evny-field.is-missing,
             .evny-hero-title span,
             .evny-dialog,
             .evny-overlay {
@@ -1633,14 +1713,59 @@
                 elError.textContent = msg || '';
             }
 
+            /* photo and name are required */
+            var elNeed = $('evnyNeed');
+
+            function isReady() {
+                return !!(state.img && fName.value.trim());
+            }
+
+            function markField(field, miss, on) {
+                $(field).classList.toggle('is-missing', on);
+                $(miss).hidden = !on;
+            }
+
+            /* called by Download / Share: if something is missing, highlight it and jump to it */
+            function checkReady() {
+                if (isReady()) return true;
+                var noPhoto = !state.img,
+                    noName = !fName.value.trim();
+                // restart the shake animation
+                ['evnyPhotoField', 'evnyNameField'].forEach(function(id) {
+                    $(id).classList.remove('is-missing');
+                });
+                void elNeed.offsetWidth;
+                markField('evnyPhotoField', 'evnyPhotoMiss', noPhoto);
+                markField('evnyNameField', 'evnyNameMiss', noName);
+                elNeed.classList.add('is-alert');
+                elNeed.textContent = noPhoto && noName ? 'Please add your photo and your name first.' :
+                    noPhoto ? 'Please add your photo first.' : 'Please add your name first.';
+                var first = noPhoto ? fPhoto : fName;
+                first.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+                setTimeout(function() {
+                    first.focus();
+                }, 300);
+                return false;
+            }
+
             function refreshState() {
                 elCount.textContent = fMsg.value.length;
-                var ready = !!(state.img && fName.value.trim());
-                btnDownload.disabled = !ready;
-                btnShare.disabled = !ready;
-                socialBtns.forEach(function(b) {
-                    b.disabled = !ready;
+                var ready = isReady();
+                [btnDownload, btnShare].concat(socialBtns).forEach(function(b) {
+                    b.classList.toggle('is-locked', !ready);
+                    b.setAttribute('aria-disabled', ready ? 'false' : 'true');
                 });
+                // clear the red marks as soon as each field is filled
+                if (state.img) markField('evnyPhotoField', 'evnyPhotoMiss', false);
+                if (fName.value.trim()) markField('evnyNameField', 'evnyNameMiss', false);
+                elNeed.hidden = ready;
+                if (ready) {
+                    elNeed.classList.remove('is-alert');
+                    elNeed.textContent = 'Add your photo and name to download or share your card.';
+                }
                 elHint.textContent = state.img ?
                     'Drag the photo on the card to position it. Use the zoom slider to resize.' :
                     'Preview. The card updates as you type.';
@@ -1761,6 +1886,7 @@
                 });
             }
             btnDownload.addEventListener('click', function() {
+                if (!checkReady()) return;
                 downloadCard();
                 if (fConsent.checked) saveCard('download').catch(function(e) {
                     showError(e.message);
@@ -1912,6 +2038,7 @@
                 b.addEventListener('click', function() {
                     var net = b.getAttribute('data-evny-net'),
                         label = NETS[net];
+                    if (b.disabled || !checkReady()) return;
                     showError('');
                     if (!fConsent.checked) {
                         showNote('To share on ' + label + ', please tick the box above. We save your card so it gets a link, and that link shows your card in the post.', null, true);
@@ -1952,6 +2079,7 @@
                         showError(e.message);
                     }).then(function() {
                         b.classList.remove('is-busy');
+                        b.disabled = false;
                         refreshState();
                     });
                 });
@@ -1966,6 +2094,7 @@
             } catch (e) {}
 
             btnShare.addEventListener('click', function() {
+                if (!checkReady()) return;
                 makeBlob(function(b) {
                     if (!b) {
                         showError('Sorry, the card could not be created.');
@@ -2012,10 +2141,28 @@
             placeDrag();
             refreshState();
             schedule();
+
+            // header "New Year Card" button (and any [data-evny-open] link): open the maker on this page
+            document.addEventListener('click', function(e) {
+                var a = e.target.closest && e.target.closest('[data-evny-open]');
+                if (!a) return;
+                e.preventDefault();
+                markSeen();
+                openMaker();
+            });
+
+            // arriving from another page via /#new-year-card: go straight to the maker
+            var fromHeader = location.hash === '#new-year-card';
             setTimeout(function() {
-                if (wasSeen()) fab.hidden = false;
+                if (fromHeader) {
+                    markSeen();
+                    openMaker();
+                    try {
+                        history.replaceState(null, '', location.pathname + location.search);
+                    } catch (e) {}
+                } else if (wasSeen()) fab.hidden = false;
                 else openPopup();
-            }, 1200);
+            }, fromHeader ? 300 : 1200);
         })();
     </script>
 @endif

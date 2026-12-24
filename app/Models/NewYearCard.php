@@ -31,6 +31,17 @@ class NewYearCard extends Model
 
     protected $hidden = ['ip_hash'];
 
+    /** Is the New Year card campaign running now? (dates in config/services.php, "nycard") */
+    public static function campaignActive(): bool
+    {
+        $c = config('services.nycard');
+
+        return now()->between(
+            \Carbon\Carbon::parse($c['starts'] ?? '2026-12-20 00:00:00'),
+            \Carbon\Carbon::parse($c['ends'] ?? '2027-01-20 23:59:59')
+        );
+    }
+
     /** Share links use the slug, never the numeric id. */
     public function getRouteKeyName()
     {

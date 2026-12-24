@@ -154,6 +154,100 @@
 
             <!-- Donation Action Button & Mobile Toggle -->
             <div class="header-action-btn d-flex align-items-center">
+                @if (\App\Models\NewYearCard::campaignActive())
+                    {{-- New Year photo card (shown only during the campaign, see config/services.php "nycard") --}}
+                    <a href="{{ route('index') }}#new-year-card" class="btn-nycard" data-evny-open
+                        title="Make your New Year card" aria-label="Make your New Year card">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2l2.2 6.3L21 10l-5.2 3.9L17.6 21 12 17.2 6.4 21l1.8-7.1L3 10l6.8-1.7z" />
+                        </svg>
+                        <span>New Year Card</span>
+                    </a>
+                    <style>
+                        .btn-nycard {
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 8px;
+                            margin-right: 12px;
+                            padding: 10px 20px;
+                            font-size: 15px;
+                            font-weight: 700;
+                            line-height: 1.2;
+                            white-space: nowrap;
+                            color: #3a0a0c;
+                            text-decoration: none;
+                            background: linear-gradient(90deg, #ffe6a8, #ffc857);
+                            border-radius: 8px;
+                            box-shadow: 0 6px 16px rgba(229, 154, 47, .35);
+                            transition: transform .2s ease, box-shadow .2s ease;
+                        }
+
+                        .btn-nycard:hover,
+                        .btn-nycard:focus-visible {
+                            color: #3a0a0c;
+                            transform: translateY(-2px);
+                            box-shadow: 0 10px 22px rgba(229, 154, 47, .45);
+                        }
+
+                        .btn-nycard svg {
+                            width: 18px;
+                            height: 18px;
+                            fill: #a62527;
+                            flex: 0 0 auto;
+                        }
+
+                        /* the menu is full below 1400px: show the star only (the label stays for screen readers) */
+                        @media (max-width: 1399.98px) {
+                            .btn-nycard {
+                                justify-content: center;
+                                width: 44px;
+                                height: 44px;
+                                margin-right: 10px;
+                                padding: 0;
+                                border-radius: 50%;
+                            }
+
+                            .btn-nycard span {
+                                position: absolute;
+                                width: 1px;
+                                height: 1px;
+                                overflow: hidden;
+                                clip: rect(0 0 0 0);
+                                white-space: nowrap;
+                            }
+
+                            .btn-nycard svg {
+                                width: 20px;
+                                height: 20px;
+                            }
+                        }
+
+                        /* make room for the star between 1200px and 1399px so the logo keeps its size */
+                        @media (min-width: 1200px) and (max-width: 1399.98px) {
+                            #header .logo {
+                                flex-shrink: 0;
+                            }
+
+                            #header .navbar ul {
+                                gap: 6px;
+                            }
+
+                            #header .navbar a,
+                            #header .navbar a:focus {
+                                padding-left: 12px;
+                                padding-right: 12px;
+                            }
+                        }
+
+                        @media (max-width: 575.98px) {
+                            .btn-nycard {
+                                width: 38px;
+                                height: 38px;
+                                margin-right: 8px;
+                            }
+                        }
+                    </style>
+                @endif
                 <a href="#XUEXSECN" style="display: none"></a>
                 <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle"
                     aria-label="Toggle navigation">
