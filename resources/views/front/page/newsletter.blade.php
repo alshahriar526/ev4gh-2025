@@ -172,6 +172,7 @@
     </style>
 @endsection
 
+
 @section('content')
     <main id="main">
 
