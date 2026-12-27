@@ -123,6 +123,17 @@
                             <span>EV4GH Ventures</span> <i class="bi bi-chevron-down dropdown-indicator"></i>
                         </a>
                         <ul>
+
+
+                             <li><a href="{{ route('past-venture.2026') }}"
+                                    class="{{ request()->routeIs('past-venture.2026') ? 'active' : '' }}">EV4GH
+                                    2026</a></li>
+
+                                     <li><a href="{{ route('past-venture.2024') }}"
+                                    class="{{ request()->routeIs('past-venture.2024') ? 'active' : '' }}">EV4GH
+                                    2024</a></li>
+
+
                             <li><a href="{{ route('past-venture.2022') }}"
                                     class="{{ request()->routeIs('past-venture.2022') ? 'active' : '' }}">EV4GH
                                     2022</a></li>
