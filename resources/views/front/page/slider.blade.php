@@ -2,7 +2,67 @@
     <div class="swiper-wrapper">
 
 
-        
+        <div class="swiper-slide call-for-application-slider">
+            <div class="slider-content">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-7 col-12">
+                            <div class="content">
+                               
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop Background -->
+            <div class="background d-none d-lg-block"
+                style="background-image: url('{{ asset('assets/images/index/slider/new-year-2.jpg') }}');">
+            </div>
+
+            <!-- Mobile Image -->
+            <div class="mobile-image-wrapper d-block d-lg-none">
+                <img src="{{ asset('assets/images/index/slider/new-year-2.jpg') }}" alt="Follow-up Banner"
+                    class="mobile-slider-img" />
+            </div>
+        </div>
+
+        <div class="swiper-slide call-for-application-slider">
+            <div class="slider-content">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-7 col-12">
+                            <div class="content">
+                                <h1 class="slider-heading" style="color:#fff !important">
+                                    "𝗔 𝗴𝗲𝗻𝗲𝗿𝗮𝘁𝗶𝗼𝗻 𝘁𝗵𝗮𝘁 𝗴𝗿𝗼𝘄𝘀 𝘂𝗽 𝗯𝗲𝗶𝗻𝗴 𝗵𝗲𝗮𝗿𝗱 𝘄𝗶𝗹𝗹
+                                    𝗯𝘂𝗶𝗹𝗱 𝗮 𝗵𝗲𝗮𝗹𝘁𝗵 𝘀𝘆𝘀𝘁𝗲𝗺 𝘁𝗵𝗮𝘁 𝗹𝗶𝘀𝘁𝗲𝗻𝘀. 𝗟𝗲𝘁 𝘂𝘀 𝗶𝗻."
+                                </h1>
+
+                                <a target="_blank"
+                                    href="https://web.facebook.com/EV4GH/posts/pfbid02GdMXUZb3CCsQ1UESJ8vD1fAGE19ZFw9sqzNftHzPy9MV7hvZDuWY4b2BE3rYTZRLl"
+                                    style="background-color: #0a0477;" class="ev26-donors-btn">Read more<span
+                                        aria-hidden="true">&rarr;</span></a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop Background -->
+            <div class="background d-none d-lg-block"
+                style="background-image: url('{{ asset('assets/images/index/slider/blog.jpeg') }}');">
+            </div>
+
+            <!-- Mobile Image -->
+            <div class="mobile-image-wrapper d-block d-lg-none">
+                <img src="{{ asset('assets/images/index/slider/SLIDER.JPG') }}" alt="Follow-up Banner"
+                    class="mobile-slider-img" />
+            </div>
+        </div>
+
+
 
         <div class="swiper-slide call-for-application-slider ev26-slide ev26-dslide">
 
