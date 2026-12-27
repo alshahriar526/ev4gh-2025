@@ -75,6 +75,17 @@ Route::resource('news-events', NewsEventController::class);
 
 
 // Past Venture
+
+Route::get('/past-venture/2024', function () {
+    return view('front.page.past-venture.past-venture-2024');
+})->name("past-venture.2024");
+
+Route::get('/past-venture/2026', function () {
+    return view('front.page.past-venture.past-venture-2026');
+})->name("past-venture.2026");
+
+
+
 Route::get('/past-venture/2022', function () {
     return view('front.page.past-venture.past-venture-2022');
 })->name("past-venture.2022");
