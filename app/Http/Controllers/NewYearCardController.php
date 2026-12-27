@@ -104,6 +104,7 @@ class NewYearCardController extends Controller
             'shares' => (int) NewYearCard::sum('shares'),
         ];
 
+        // echo "dfadsfasdfas";
         return view('admin.new-year-cards.index', compact('cards', 'totals', 'q'));
     }
 

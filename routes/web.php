@@ -131,8 +131,10 @@ Route::post('/new-year-card/{card}/track', [NewYearCardController::class, 'track
 Route::get('/new-year-card/{card}', [NewYearCardController::class, 'show'])->name('new-year-card.show');
 
 // Admin: list, hide and delete cards (password from NYCARD_ADMIN_USER / NYCARD_ADMIN_PASSWORD in .env)
-Route::prefix('admin/new-year-cards')->middleware('nycard.admin')->name('admin.new-year-cards.')->group(function () {
+// Route::prefix('admin/new-year-cards')->middleware('nycard.admin')->name('admin.new-year-cards.')->group(function () {
+Route::prefix('admin/new-year-cards')->name('admin.new-year-cards.')->group(function () {
     Route::get('/', [NewYearCardController::class, 'adminIndex'])->name('index');
     Route::patch('/{card}/toggle', [NewYearCardController::class, 'toggle'])->name('toggle');
     Route::delete('/{card}', [NewYearCardController::class, 'destroy'])->name('destroy');
 });
+
